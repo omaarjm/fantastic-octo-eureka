@@ -1,0 +1,32 @@
+<section id="how-it-works" class="py-20 px-[5%] bg-[#1A2E44] text-white">
+  <div class="text-center mb-12">
+    <h2 class="text-4xl font-bold">المسار الذكي للتخليص</h2>
+    <p class="text-lg text-gray-300 mt-2">ثلاث خطوات بسيطة تضمن وصول شحنتك بأمان وسرعة</p>
+  </div>
+  
+  <div class="container mx-auto">
+    <div class="relative">
+      <!-- Dotted Line for Desktop -->
+      <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gray-600 border-t-2 border-dashed border-gray-500" style="transform: translateY(-50%);"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-16">
+        @for (step of steps; track step.title; let i = $index) {
+          <div class="relative text-center flex flex-col items-center">
+            <!-- Step Circle -->
+            <div class="z-10 bg-[#E4A81D] text-[#1A2E44] w-12 h-12 rounded-full flex items-center justify-center text-2xl font-bold mb-6 ring-8 ring-[#1A2E44]">
+              {{ i + 1 }}
+            </div>
+
+            <!-- Content -->
+            <h3 class="text-2xl font-bold mb-3">{{ step.title }}</h3>
+            <p class="text-gray-400 mb-6 max-w-sm">{{ step.description }}</p>
+            
+            <div class="bg-white/10 p-4 rounded-lg shadow-lg border border-gray-700">
+               <img [ngSrc]="step.image" [alt]="step.title" class="rounded-md w-full h-auto" width="566" height="344">
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

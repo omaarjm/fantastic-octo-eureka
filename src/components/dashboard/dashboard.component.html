@@ -1,0 +1,101 @@
+<section id="dashboard" class="py-20 px-[5%] bg-gray-100">
+  <div class="container mx-auto">
+    <!-- Header -->
+    <div class="text-right mb-12">
+      <h2 class="text-4xl font-bold text-[#1A2E44]">لوحة التحكم</h2>
+      <p class="text-lg text-gray-600 mt-2">نظرة شاملة على عمليات الشحن الخاصة بك</p>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- Left Column (KPIs and Quote) -->
+      <div class="lg:col-span-1 space-y-8">
+        <!-- KPIs -->
+        <div class="grid grid-cols-2 gap-4">
+          @for (kpi of kpis; track kpi.label) {
+            <div class="bg-white p-4 rounded-lg shadow-md flex flex-col items-center justify-center text-center">
+              <i [class]="kpi.iconClass"></i>
+              <p class="text-3xl font-bold text-[#1A2E44]">{{ kpi.value }}</p>
+              <p class="text-sm text-gray-600">{{ kpi.label }}</p>
+            </div>
+          }
+        </div>
+
+        <!-- AI Quick Quote -->
+        <div class="bg-white p-6 rounded-lg shadow-md text-right">
+            <h3 class="text-xl font-bold text-[#1A2E44] mb-4"><i class="fas fa-magic-wand-sparkles text-[#E4A81D] me-2"></i>عرض سعر سريع بالذكاء الاصطناعي</h3>
+            <p class="text-gray-600 mb-4 text-sm">صف شحنتك (النوع، الوزن التقريبي، من أين وإلى أين) واحصل على تقدير فوري للتكلفة.</p>
+            <form [formGroup]="quoteForm" (ngSubmit)="onQuoteSubmit()">
+              <textarea formControlName="prompt" rows="4" placeholder="مثال: شحنة ملابس 500 كجم من اسطنبول، تركيا إلى ميناء القاهرة الجوي..." class="w-full bg-gray-100 text-gray-800 p-3 rounded-md border border-gray-300 focus:border-[#E4A81D] focus:ring-[#E4A81D] outline-none mb-2"></textarea>
+              <button type="submit" [disabled]="quoteLoading() || quoteForm.invalid" class="w-full bg-[#1A2E44] text-white py-3 rounded-md font-bold transition duration-300 hover:bg-opacity-90 disabled:bg-gray-500 flex items-center justify-center">
+                @if (quoteLoading()) {
+                  <div class="spinner !border-t-white !border-gray-500 w-6 h-6"></div>
+                } @else {
+                  <span><i class="fas fa-calculator me-2"></i>احسب التكلفة التقديرية</span>
+                }
+              </button>
+            </form>
+
+            <div class="mt-4 min-h-[80px]">
+              @if (quoteError()) {
+                <div class="bg-red-100 border border-red-400 text-red-700 p-3 rounded-md text-sm animate-fade-in-down">
+                  <strong>خطأ:</strong> {{ quoteError() }}
+                </div>
+              }
+              @if (quoteResult(); as result) {
+                <div class="bg-green-100 border border-green-400 text-green-800 p-4 rounded-lg animate-fade-in-down">
+                  <p class="text-2xl font-bold text-center mb-2">{{ result.estimatedCost }} {{ result.currency }}</p>
+                  <p class="text-sm"><strong>التفاصيل:</strong> {{ result.breakdown }}</p>
+                  <p class="text-xs text-gray-600 mt-2"><i>{{ result.disclaimer }}</i></p>
+                </div>
+              }
+            </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column (Table and Chart) -->
+      <div class="lg:col-span-2 space-y-8">
+        <!-- Recent Shipments Table -->
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <h3 class="text-xl font-bold text-[#1A2E44] mb-4 text-right">أحدث الشحنات</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right">
+              <thead class="border-b-2 border-gray-200">
+                <tr>
+                  <th class="p-3 text-sm font-semibold tracking-wide">رقم الشحنة</th>
+                  <th class="p-3 text-sm font-semibold tracking-wide">الأصل</th>
+                  <th class="p-3 text-sm font-semibold tracking-wide">الوجهة</th>
+                  <th class="p-3 text-sm font-semibold tracking-wide">الحالة</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (shipment of recentShipments; track shipment.id) {
+                  <tr class="border-b border-gray-200 hover:bg-gray-50">
+                    <td class="p-3 font-bold text-[#1A2E44]">{{ shipment.id }}</td>
+                    <td class="p-3">{{ shipment.origin }}</td>
+                    <td class="p-3">{{ shipment.destination }}</td>
+                    <td class="p-3">
+                      <span [class]="shipment.statusClass">
+                        {{ shipment.status }}
+                      </span>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+        
+        <!-- Shipment Status Chart -->
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <h3 class="text-xl font-bold text-[#1A2E44] mb-4 text-right">حالة الشحنات</h3>
+          <div class="h-64 md:h-80 w-full flex justify-center items-center">
+             <canvas #shipmentStatusChart></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

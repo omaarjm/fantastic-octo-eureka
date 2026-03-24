@@ -1,0 +1,128 @@
+<footer id="footer" class="bg-[#1A2E44] text-gray-300 py-16 px-[5%]">
+  <div class="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16">
+    
+    <!-- Info Section (Left side on large screens) -->
+    <div class="space-y-10 text-center md:text-right">
+      <!-- About Column -->
+      <div>
+        <div class="flex items-center gap-3 justify-center md:justify-start mb-4">
+          <div class="bg-white/90 p-2 rounded-full">
+            <img ngSrc="https://emojicdn.elk.sh/%F0%9F%9A%A2" alt="Ship Logo" class="h-10 w-10" width="40" height="40" priority>
+          </div>
+          <div class="text-3xl font-bold text-white">
+            المصري <span class="text-[#E4A81D]">للجمارك</span>
+          </div>
+        </div>
+        <p class="text-gray-400 leading-relaxed max-w-md mx-auto md:mx-0">
+          شريككم اللوجستي الموثوق لتسهيل التجارة العالمية وتقديم حلول تخليص جمركي فعالة وسريعة.
+        </p>
+      </div>
+
+      <!-- Contact & Social Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-10">
+          <div>
+            <h4 class="text-xl font-semibold text-white mb-4">بيانات التواصل</h4>
+            <ul class="space-y-3 text-gray-400">
+              <li class="flex items-center justify-center sm:justify-start">
+                <i class="fas fa-map-marker-alt w-6 text-[#E4A81D]"></i>
+                <span>123 شارع التجارة، القاهرة، مصر</span>
+              </li>
+              <li class="flex items-center justify-center sm:justify-start">
+                <i class="fas fa-phone-alt w-6 text-[#E4A81D]"></i>
+                <a href="tel:+201000000000" class="hover:text-white" dir="ltr">+20 100 000 0000</a>
+              </li>
+              <li class="flex items-center justify-center sm:justify-start">
+                <i class="fas fa-envelope w-6 text-[#E4A81D]"></i>
+                <a href="mailto:info@almasry.com" class="hover:text-white">info@almasry.com</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-xl font-semibold text-white mb-4">تابعنا على الشبكات</h4>
+            <div class="flex gap-4 text-2xl justify-center sm:justify-start">
+              <a href="#" aria-label="Facebook" class="hover:text-[#E4A81D] transition-colors"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" aria-label="LinkedIn" class="hover:text-[#E4A81D] transition-colors"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" aria-label="WhatsApp" class="hover:text-[#E4A81D] transition-colors"><i class="fab fa-whatsapp"></i></a>
+              <a href="#" aria-label="Twitter" class="hover:text-[#E4A81D] transition-colors"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+      </div>
+    </div>
+
+    <!-- Form Section (Right side on large screens) -->
+    <div class="text-right">
+      <h3 class="text-2xl font-bold text-white mb-4">تحتاج مساعدة؟</h3>
+      <p class="text-gray-400 mb-6">أرسل استفسارك وسيقوم نظامنا الذكي باقتراح رد مناسب لمساعدتك في أسرع وقت.</p>
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <div>
+            <input type="text" placeholder="الاسم الكامل" aria-label="الاسم الكامل" formControlName="name" class="bg-gray-800 text-white p-3 rounded-md border border-gray-700 focus:border-[#E4A81D] focus:ring-[#E4A81D] outline-none w-full"
+                   [class.border-red-500]="name?.invalid && (name?.touched || name?.dirty)">
+            @if (name?.invalid && (name?.touched || name?.dirty)) {
+              <div class="text-red-400 text-sm mt-1 text-right">
+                @if (name?.hasError('required')) {
+                  <span>الاسم الكامل مطلوب.</span>
+                }
+              </div>
+            }
+          </div>
+          <div>
+            <input type="email" placeholder="البريد الإلكتروني" aria-label="البريد الإلكتروني" formControlName="email" class="bg-gray-800 text-white p-3 rounded-md border border-gray-700 focus:border-[#E4A81D] focus:ring-[#E4A81D] outline-none w-full"
+                   [class.border-red-500]="email?.invalid && (email?.touched || email?.dirty)">
+            @if (email?.invalid && (email?.touched || email?.dirty)) {
+              <div class="text-red-400 text-sm mt-1 text-right">
+                @if (email?.hasError('required')) {
+                  <span>البريد الإلكتروني مطلوب.</span>
+                }
+                @if (email?.hasError('email')) {
+                  <span>الرجاء إدخال بريد إلكتروني صحيح.</span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+        <div class="mb-4">
+          <textarea placeholder="رسالتك... (كلما كانت معقدة، كان الرد أذكى)" aria-label="رسالتك" formControlName="message" rows="4" class="w-full bg-gray-800 text-white p-3 rounded-md border border-gray-700 focus:border-[#E4A81D] focus:ring-[#E4A81D] outline-none"
+                    [class.border-red-500]="message?.invalid && (message?.touched || message?.dirty)"></textarea>
+          @if (message?.invalid && (message?.touched || message?.dirty)) {
+            <div class="text-red-400 text-sm mt-1 text-right">
+              @if (message?.hasError('required')) {
+                <span>الرسالة مطلوبة.</span>
+              }
+              @if (message?.hasError('minlength')) {
+                <span>يجب أن تتكون الرسالة من 10 أحرف على الأقل.</span>
+              }
+            </div>
+          }
+        </div>
+        
+        <button type="submit" [disabled]="loading() || contactForm.invalid" class="w-full bg-[#E4A81D] text-[#1A2E44] py-3 px-6 rounded-md font-bold transition duration-300 hover:bg-opacity-90 disabled:bg-gray-600 disabled:cursor-not-allowed flex items-center justify-center">
+          @if (loading()) {
+            <div class="spinner"></div>
+          } @else {
+            <span><i class="fas fa-cogs me-2"></i> تحليل واستلام الرد</span>
+          }
+        </button>
+      </form>
+
+      <!-- AI Response Section -->
+      <div class="mt-6 min-h-[100px]">
+        @if (error()) {
+          <div class="bg-red-900/50 border border-red-700 text-red-300 p-4 rounded-md animate-fade-in-down">
+            <p><i class="fas fa-exclamation-triangle me-2"></i><strong>خطأ:</strong> {{ error() }}</p>
+          </div>
+        }
+        @if (aiResponse()) {
+          <div class="bg-blue-900/50 border border-blue-700 text-blue-200 p-4 rounded-md animate-fade-in-down">
+            <h4 class="font-bold text-lg mb-2"><i class="fas fa-robot me-2 text-[#E4A81D]"></i>اقتراح رد ذكي:</h4>
+            <p class="whitespace-pre-wrap">{{ aiResponse() }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-12 border-t border-gray-700 pt-8 text-center text-gray-500">
+    <p>&copy; 2024 شركة المصري للتخليص الجمركي. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>

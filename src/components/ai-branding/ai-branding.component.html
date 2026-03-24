@@ -1,0 +1,101 @@
+<section id="ai-branding" class="py-20 px-[5%] bg-white">
+  <div class="container mx-auto">
+    <!-- Header -->
+    <div class="text-right mb-12">
+      <h2 class="text-4xl font-bold text-[#1A2E44]">مولد الهوية المرئية بالذكاء الاصطناعي</h2>
+      <p class="text-lg text-gray-600 mt-2">أنشئ شعارًا أو بانرًا احترافيًا لشركتك في ثوانٍ</p>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+      
+      <!-- Left Column (Form) -->
+      <div class="bg-gray-50 p-8 rounded-lg border border-gray-200">
+        <form [formGroup]="brandingForm" (ngSubmit)="onSubmit()" class="space-y-6 text-right">
+          
+          <!-- Asset Type -->
+          <div>
+            <label class="font-semibold text-gray-700 block mb-2">نوع التصميم</label>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <input type="radio" id="logo" value="Logo" formControlName="type" class="hidden peer">
+                <label for="logo" class="block p-4 text-center rounded-lg border-2 border-gray-300 cursor-pointer peer-checked:border-[#E4A81D] peer-checked:text-[#E4A81D]">
+                  <i class="fas fa-gem text-2xl mb-2"></i>
+                  <span class="block font-bold">شعار</span>
+                </label>
+              </div>
+              <div>
+                <input type="radio" id="banner" value="Banner" formControlName="type" class="hidden peer">
+                <label for="banner" class="block p-4 text-center rounded-lg border-2 border-gray-300 cursor-pointer peer-checked:border-[#E4A81D] peer-checked:text-[#E4A81D]">
+                  <i class="fas fa-image text-2xl mb-2"></i>
+                  <span class="block font-bold">بانر</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Company Name -->
+          <div>
+            <label for="companyName" class="font-semibold text-gray-700 block mb-2">اسم الشركة</label>
+            <input type="text" id="companyName" formControlName="companyName" class="w-full bg-white p-3 rounded-md border border-gray-300 focus:border-[#E4A81D] focus:ring-[#E4A81D] outline-none">
+          </div>
+
+          <!-- Industry -->
+          <div>
+            <label for="industry" class="font-semibold text-gray-700 block mb-2">مجال العمل</label>
+            <input type="text" id="industry" formControlName="industry" placeholder="مثال: شحن وخدمات لوجستية" class="w-full bg-white p-3 rounded-md border border-gray-300 focus:border-[#E4A81D] focus:ring-[#E4A81D] outline-none">
+          </div>
+          
+          <!-- Style -->
+          <div>
+            <label for="style" class="font-semibold text-gray-700 block mb-2">نمط التصميم</label>
+            <select id="style" formControlName="style" class="w-full bg-white p-3 rounded-md border border-gray-300 focus:border-[#E4A81D] focus:ring-[#E4A81D] outline-none appearance-none">
+              @for (style of styles; track style) {
+                <option [value]="style">{{ style }}</option>
+              }
+            </select>
+          </div>
+          
+          <!-- Submit Button -->
+          <button type="submit" [disabled]="loading() || brandingForm.invalid" class="w-full bg-[#E4A81D] text-[#1A2E44] py-3 rounded-md font-bold text-lg transition duration-300 hover:bg-opacity-90 disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center">
+            @if (loading()) {
+              <div class="spinner"></div>
+            } @else {
+              <span><i class="fas fa-wand-magic-sparkles me-2"></i>أنشئ التصميم</span>
+            }
+          </button>
+        </form>
+      </div>
+
+      <!-- Right Column (Result) -->
+      <div class="bg-gray-900/5 p-4 rounded-lg min-h-[400px] flex flex-col justify-center items-center border border-dashed border-gray-300">
+        @if (loading()) {
+          <div class="text-center text-gray-500">
+            <div class="spinner !border-t-[#1A2E44] w-12 h-12 mb-4"></div>
+            <p class="font-semibold">جاري إنشاء التصميم...</p>
+            <p class="text-sm">قد تستغرق هذه العملية دقيقة.</p>
+          </div>
+        } @else if (error()) {
+          <div class="text-center text-red-500 bg-red-50 p-6 rounded-lg">
+            <i class="fas fa-exclamation-circle text-4xl mb-3"></i>
+            <p class="font-bold">حدث خطأ</p>
+            <p class="text-sm">{{ error() }}</p>
+          </div>
+        } @else if (generatedImage(); as image) {
+          <div class="w-full text-center animate-fade-in-down">
+            <img [src]="image" alt="Generated Branding Asset" class="max-w-full max-h-[400px] object-contain mx-auto rounded-lg shadow-lg mb-6">
+            <button (click)="downloadImage()" class="bg-green-600 text-white py-2 px-6 rounded-md font-bold transition duration-300 hover:bg-green-700 hover:scale-105">
+              <i class="fas fa-download me-2"></i> تحميل
+            </button>
+          </div>
+        } @else {
+          <div class="text-center text-gray-500">
+            <i class="fas fa-palette text-5xl mb-4"></i>
+            <p class="font-semibold">سيظهر تصميمك هنا</p>
+            <p class="text-sm">املأ النموذج لبدء الإبداع.</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,25 @@
+<section id="testimonials" class="py-20 px-[5%] bg-white">
+  <div class="text-center mb-12">
+    <h2 class="text-4xl font-bold text-[#1A2E44]">ماذا يقول عملاؤنا</h2>
+    <p class="text-lg text-gray-600 mt-2">شهادات نعتز بها من شركاء نجاحنا</p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    @for (testimonial of testimonials; track testimonial.name) {
+      <div class="bg-gray-50 border border-gray-200 rounded-lg p-8 flex flex-col justify-between shadow-lg transition-transform duration-300 hover:scale-105">
+        <div>
+          <i class="fas fa-quote-left text-3xl text-[#E4A81D] mb-4"></i>
+          <p class="text-gray-700 italic mb-6 leading-relaxed">"{{ testimonial.quote }}"</p>
+        </div>
+        <div>
+          <div class="flex items-center justify-end mb-2">
+            @for(star of testimonial.stars; track $index) {
+              <i class="fas fa-star text-yellow-400"></i>
+            }
+          </div>
+          <p class="text-right font-bold text-[#1A2E44] text-lg">{{ testimonial.name }}</p>
+          <p class="text-right text-gray-500">{{ testimonial.company }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</section>

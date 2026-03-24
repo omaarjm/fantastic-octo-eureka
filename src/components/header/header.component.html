@@ -1,0 +1,57 @@
+<header 
+  class="py-3 px-[5%] flex justify-between items-center sticky top-0 z-50 transition-all duration-300"
+  [class.bg-[#1A2E44]]="!isScrolled()"
+  [class.shadow-lg]="!isScrolled()"
+  [class.bg-[#142639]]="isScrolled()"
+  [class.shadow-xl]="isScrolled()">
+  <div class="flex items-center gap-3">
+    <div class="bg-white/90 p-2 rounded-full">
+      <img ngSrc="https://emojicdn.elk.sh/%F0%9F%9A%A2" alt="Ship Logo" class="h-8 w-8" width="32" height="32" priority>
+    </div>
+    <div class="text-2xl font-bold text-white hidden sm:block">
+      المصري <span class="text-[#E4A81D]">للجمارك</span>
+    </div>
+  </div>
+
+  <!-- Desktop Nav -->
+  <nav class="hidden md:flex">
+    <ul class="flex items-center gap-x-8">
+      @for (link of navLinks; track link.name) {
+        <li>
+          <a [href]="link.href" class="text-lg text-white font-medium transition duration-300 hover:text-[#E4A81D]">
+            {{ link.name }}
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <a href="#" class="hidden md:inline-block bg-[#E4A81D] text-[#1A2E44] py-2 px-6 rounded-md font-bold transition duration-300 hover:bg-opacity-90 hover:scale-105">
+    المضمون
+  </a>
+
+  <!-- Mobile Menu Button -->
+  <button (click)="toggleMenu()" class="md:hidden text-3xl text-white">
+    <i [class]="isMenuOpen() ? 'fas fa-times' : 'fas fa-bars'"></i>
+  </button>
+
+  <!-- Mobile Nav -->
+  @if (isMenuOpen()) {
+    <nav class="absolute top-full left-0 w-full shadow-lg md:hidden flex flex-col items-center p-5 animate-slide-down"
+         [class.bg-[#1A2E44]]="!isScrolled()"
+         [class.bg-[#142639]]="isScrolled()">
+      <ul class="flex flex-col items-center gap-y-5 w-full">
+        @for (link of navLinks; track link.name) {
+          <li>
+            <a [href]="link.href" (click)="toggleMenu()" class="text-xl text-white font-medium transition duration-300 hover:text-[#E4A81D]">
+              {{ link.name }}
+            </a>
+          </li>
+        }
+      </ul>
+      <a href="#" (click)="toggleMenu()" class="mt-5 bg-[#E4A81D] text-[#1A2E44] py-3 px-8 rounded-md font-bold transition duration-300 w-full text-center">
+        المضمون
+      </a>
+    </nav>
+  }
+</header>
